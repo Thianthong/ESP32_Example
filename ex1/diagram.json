@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Thianthong Chianwan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": 246.6, "left": -83.6, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -57.3, "left": 157.8, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 65.9, "left": -125, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 316.2,
+      "left": -83.4,
+      "rotate": 90,
+      "attrs": { "color": "green", "xray": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:GND.3", "bb1:tn.25", "purple", [ "h148.84", "v182.4", "h-28.8" ] ],
+    [ "dht1:GND", "bb1:tn.23", "black", [ "v0" ] ],
+    [ "pot1:GND", "bb1:tn.1", "black", [ "v134.4", "h9.6" ] ],
+    [ "esp:5V", "bb1:tp.1", "limegreen", [ "h0" ] ],
+    [ "pot1:VCC", "bb1:tp.2", "red", [ "v48", "h8.8" ] ],
+    [ "dht1:VCC", "bb1:tp.21", "red", [ "v0" ] ],
+    [ "esp:18", "dht1:SDA", "green", [ "h81.64", "v9.6" ] ],
+    [ "btn1:1.l", "bb1:3t.b", "", [ "$bb" ] ],
+    [ "btn1:2.l", "bb1:1t.b", "", [ "$bb" ] ],
+    [ "btn1:1.r", "bb1:3b.g", "", [ "$bb" ] ],
+    [ "btn1:2.r", "bb1:1b.g", "", [ "$bb" ] ],
+    [ "bb1:tp.3", "btn1:1.l", "red", [ "v29.1", "h-8" ] ],
+    [ "esp:14", "bb1:1t.a", "black", [ "h-23.81", "v19.2" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v19.2", "h47.6", "v-86.4" ] ]
+  ],
+  "dependencies": {}
+}
