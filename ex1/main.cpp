@@ -146,4 +146,4 @@ void loop() {
       client.publish("My/poten", potenString); 
     }
   }
-}
+}//testttttt
